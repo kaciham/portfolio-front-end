@@ -42,7 +42,8 @@ export const sendContactForm = async (formData, onLoadingChange = null) => {
     headers: {
       'Content-Type': 'application/json',
     },
-    withCredentials: true,
+    // Longer than the server's own 30s limit, so a slow send is not reported as failed.
+    timeout: 35000,
   }, onLoadingChange);
 };
 
