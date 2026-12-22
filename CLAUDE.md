@@ -22,7 +22,7 @@ Single-page React portfolio for Kaci Hamroun. All content is loaded dynamically 
 **Data flow**: `Home.js` fetches everything via `getUserData()` → `GET /api/kaci`. The response shape is `{ portfolios: [{ firstName, lastName, bio, skills, projects, jobs, profilePic, resumePdf, linkedinUrl, githubUrl, scheduleUrl }] }`. The contact form posts to `POST /api/contacts`.
 
 **API layer** (`src/api/`):
-- `axiosInstance.js` — configured axios with 10s timeout, automatic retry on network errors (3 attempts, exponential backoff: 2s/4s/8s), and HTTP status error mapping.
+- `axiosInstance.js` — configured axios with 10s timeout, one automatic retry on network errors for GET requests only, and HTTP status error mapping.
 - `apiCalls.js` — `getUserData()`, `sendContactForm()`, and a `withLoading()` wrapper.
 - `src/config/apiConfig.js` — exports `API_BASE_URL` from env vars `REACT_APP_API_BASE_URL` or `REACT_APP_SERVER_PROD`.
 
@@ -34,7 +34,7 @@ Single-page React portfolio for Kaci Hamroun. All content is loaded dynamically 
 - `SEO.js` — headless component that imperatively updates `document.title`, meta tags, Open Graph, Twitter Card, and JSON-LD on mount/update.
 - `ImageComponent.js` — wrapper around `<img>` with IntersectionObserver-based lazy loading, fallback image support, and load-state fade-in.
 - `Navbar.js` — fixed nav with scroll-based transparency, smooth-scroll to section refs passed from `Home.js`.
-- `CookieConsent.js` — wraps the entire app; manages cookie banner state.
+- `CookieConsent.js` — wraps the entire app; manages the cookie banner and loads analytics and the voice widget only after consent (`src/utils/consentScripts.js`).
 
 **Custom hooks** (`src/hooks/`):
 - `useMultipleLoading` — manages named loading states (keyed by string, e.g. `'userData'`, `'contactForm'`). Used in `Home.js` to track independent async operations.
@@ -49,10 +49,10 @@ Single-page React portfolio for Kaci Hamroun. All content is loaded dynamically 
 
 **Third-party integrations**:
 - **Cal.com** (`@calcom/embed-react`) — embedded calendar in the Contact section with namespace `"30min"`.
-- **ElevenLabs** (`<elevenlabs-convai>`) — AI voice widget, deferred until page is ready (rendered after `isReady` state is set).
+- **ElevenLabs** (`<elevenlabs-convai>`) — AI voice widget, loaded by `CookieConsent.js` only after functionality consent.
 
 **SEO / Production**:
 - `scripts/generateSitemap.js` — generates `public/sitemap.xml` and `public/structured-data.json`.
 - `public/_redirects` and `public/.htaccess` — SPA fallback rules for Netlify/Apache.
 - `src/config/seoConfig.js` — centralized SEO configuration.
-- Canonical URL is always `https://www.kacihamroun.com`.
+- Canonical URL is always `https://kacihamroun.com` (`www` redirects to it).
