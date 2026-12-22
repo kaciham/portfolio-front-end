@@ -5,8 +5,8 @@ const SEO = ({
   title = "Kaci Hamroun - Dev Full-Stack | Auto IA | Operation ",
   description = "Kaci Hamroun, développeur full-stack spécialisé en automatisation IA à Lille. Expert React, Node.js, Python, intelligence artificielle et solutions d'automatisation sur mesure.",
   keywords = "développeur full-stack, automatisation IA, intelligence artificielle, React, Node.js, Python, développeur web Lille, automatisation processus, machine learning, développeur frontend backend, Kaci Hamroun, freelance développeur Lille",
-  canonical = "https://www.kacihamroun.com",
-  ogImage = "https://www.kacihamroun.com/images/kaci-hamroun-og.jpg",
+  canonical = "https://kacihamroun.com",
+  ogImage = "https://kacihamroun.com/images/og.png",
   jsonLd = null
 }) => {
   
@@ -20,7 +20,7 @@ const SEO = ({
         // Build absolute URL without query/search params or hash
         return `${loc.origin}${loc.pathname}`;
       } catch (err) {
-        return "https://www.kacihamroun.com";
+        return "https://kacihamroun.com";
       }
     };
 

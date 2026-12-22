@@ -4,7 +4,7 @@ const urlsToCache = [
   '/',
   '/static/css/main.css',
   '/static/js/main.js',
-  '/images/kaci-hamroun-profile.jpg',
+  '/images/og.png',
   '/manifest.json'
 ];
 

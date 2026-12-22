@@ -58,7 +58,7 @@ export const isValidUrl = (url) => {
 
 // Generate Open Graph image URL
 export const generateOGImageUrl = (title, description) => {
-  const baseUrl = 'https://www.kacihamroun.com/api/og';
+  const baseUrl = 'https://kacihamroun.com/api/og';
   const params = new URLSearchParams({
     title: title || 'Kaci Hamroun - Développeur Full-Stack IA',
     description: optimizeTextForSEO(description, 100),
@@ -78,8 +78,8 @@ export const generatePersonStructuredData = (person) => {
     "familyName": person.lastName,
     "jobTitle": "Développeur Full-Stack & Spécialiste Automatisation IA",
     "description": person.bio,
-    "url": "https://www.kacihamroun.com",
-    "image": person.profilePic ? `https://www.kacihamroun.com${person.profilePic}` : null,
+    "url": "https://kacihamroun.com",
+    "image": person.profilePic ? `https://kacihamroun.com${person.profilePic}` : null,
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Lille",
@@ -90,7 +90,7 @@ export const generatePersonStructuredData = (person) => {
     "sameAs": [
       person.linkedinUrl,
       person.githubUrl,
-      "https://www.kacihamroun.com"
+      "https://kacihamroun.com"
     ].filter(Boolean),
     "knowsAbout": person.skills?.map(skill => skill.name) || [],
     "worksFor": {
@@ -106,12 +106,12 @@ export const generateProjectStructuredData = (project, author) => {
     "@type": "CreativeWork",
     "name": project.title,
     "description": project.description,
-    "url": project.projectUrl || `https://www.kacihamroun.com/projects/${generateSlug(project.title)}`,
-    "image": project.imageUrl ? `https://www.kacihamroun.com${project.imageUrl}` : null,
+    "url": project.projectUrl || `https://kacihamroun.com/projects/${generateSlug(project.title)}`,
+    "image": project.imageUrl ? `https://kacihamroun.com${project.imageUrl}` : null,
     "author": {
       "@type": "Person",
       "name": author ? `${author.firstName} ${author.lastName}` : "Kaci Hamroun",
-      "url": "https://www.kacihamroun.com"
+      "url": "https://kacihamroun.com"
     },
     "dateCreated": project.createdAt || new Date().toISOString(),
     "keywords": project.skills?.map(skill => skill.name).join(', '),
@@ -126,7 +126,7 @@ export const generateWebSiteStructuredData = () => {
     "@type": "WebSite",
     "name": "Kaci Hamroun - Portfolio Développeur Full-Stack IA",
     "description": "Portfolio professionnel de Kaci Hamroun, développeur full-stack spécialisé en automatisation IA à Lille.",
-    "url": "https://www.kacihamroun.com",
+    "url": "https://kacihamroun.com",
     "inLanguage": "fr-FR",
     "publisher": {
       "@type": "Person",
@@ -134,7 +134,7 @@ export const generateWebSiteStructuredData = () => {
     },
     "potentialAction": {
       "@type": "SearchAction",
-      "target": "https://www.kacihamroun.com/search?q={search_term_string}",
+      "target": "https://kacihamroun.com/search?q={search_term_string}",
       "query-input": "required name=search_term_string"
     }
   };

@@ -8,7 +8,7 @@ const PrivacyPolicy = () => {
         title="Politique de Confidentialité - Kaci Hamroun"
         description="Politique de confidentialité de Kaci Hamroun concernant l'utilisation des cookies et la protection des données personnelles."
         keywords="politique confidentialité, cookies, protection données, RGPD, Kaci Hamroun"
-        canonical="https://www.kacihamroun.com/politique-confidentialite"
+        canonical="https://kacihamroun.com/politique-confidentialite"
       />
       
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
