@@ -3,7 +3,7 @@ const fs = require('fs');
 const path = require('path');
 
 const generateSitemap = (projects = [], services = []) => {
-  const baseUrl = 'https://www.kacihamroun.com';
+  const baseUrl = 'https://kacihamroun.com';
   const currentDate = new Date().toISOString().split('T')[0];
   
   let sitemap = `<?xml version="1.0" encoding="UTF-8"?>
@@ -17,7 +17,7 @@ const generateSitemap = (projects = [], services = []) => {
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>${baseUrl}/images/kaci-hamroun-profile.jpg</image:loc>
+      <image:loc>${baseUrl}/images/og.png</image:loc>
       <image:title>Kaci Hamroun - Développeur Full-Stack Automatisation IA</image:title>
       <image:caption>Portrait professionnel de Kaci Hamroun, développeur full-stack spécialisé en automatisation IA à Lille</image:caption>
     </image:image>

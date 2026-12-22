@@ -3,14 +3,14 @@
   "@graph": [
     {
       "@type": "Person",
-      "@id": "https://www.kacihamroun.com/#person",
+      "@id": "https://kacihamroun.com/#person",
       "name": "Kaci Hamroun",
       "givenName": "Kaci",
       "familyName": "Hamroun",
       "jobTitle": "Développeur Full-Stack & Spécialiste Automatisation IA",
       "description": "Développeur full-stack expert en automatisation IA, spécialisé en React, Node.js, Python et solutions d'intelligence artificielle à Lille.",
-      "url": "https://www.kacihamroun.com",
-      "image": "https://www.kacihamroun.com/images/kaci-hamroun-profile.jpg",
+      "url": "https://kacihamroun.com",
+      "image": "https://kacihamroun.com/images/og.png",
       "address": {
         "@type": "PostalAddress",
         "addressLocality": "Lille",
@@ -74,27 +74,27 @@
     },
     {
       "@type": "WebSite",
-      "@id": "https://www.kacihamroun.com/#website",
-      "url": "https://www.kacihamroun.com",
+      "@id": "https://kacihamroun.com/#website",
+      "url": "https://kacihamroun.com",
       "name": "Kaci Hamroun - Portfolio Développeur Full-Stack IA",
       "description": "Portfolio professionnel de Kaci Hamroun, développeur full-stack spécialisé en automatisation IA à Lille. Découvrez mes projets, compétences et services.",
       "publisher": {
-        "@id": "https://www.kacihamroun.com/#person"
+        "@id": "https://kacihamroun.com/#person"
       },
       "inLanguage": "fr-FR",
       "potentialAction": {
         "@type": "SearchAction",
-        "target": "https://www.kacihamroun.com/search?q={search_term_string}",
+        "target": "https://kacihamroun.com/search?q={search_term_string}",
         "query-input": "required name=search_term_string"
       }
     },
     {
       "@type": "ProfessionalService",
-      "@id": "https://www.kacihamroun.com/#service",
+      "@id": "https://kacihamroun.com/#service",
       "name": "Services de Développement Full-Stack et Automatisation IA",
       "description": "Services professionnels de développement web full-stack et solutions d'automatisation IA sur mesure pour entreprises et startups.",
       "provider": {
-        "@id": "https://www.kacihamroun.com/#person"
+        "@id": "https://kacihamroun.com/#person"
       },
       "areaServed": [
         "Lille",

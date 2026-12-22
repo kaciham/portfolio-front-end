@@ -78,7 +78,8 @@ const Home = () => {
     reveal();
     window.addEventListener('scroll', reveal, { passive: true });
     return () => window.removeEventListener('scroll', reveal);
-  }, []);
+    // Cards mount hidden, so check again whenever the list changes.
+  }, [userData, showOnlyAI]);
 
   // Cal.com
   useEffect(() => {
@@ -185,12 +186,12 @@ const Home = () => {
       title: `${fullName} - Développeur Full-Stack & Automatisation IA | Lille 59000`,
       description: `${fullName}, développeur full-stack spécialisé en automatisation IA à Lille. Expert en ${skills}. ${data.bio?.substring(0, 100)}...`,
       keywords: `développeur full-stack, automatisation IA, ${skills}, développeur web Lille, ${data.firstName} ${data.lastName}`,
-      canonical: "https://www.kacihamroun.com",
-      ogImage: data.profilePic ? (data.profilePic.startsWith('http') ? data.profilePic : `https://www.kacihamroun.com${data.profilePic}`) : "https://www.kacihamroun.com/images/kaci-hamroun-og.jpg",
+      canonical: "https://kacihamroun.com",
+      ogImage: data.profilePic ? (data.profilePic.startsWith('http') ? data.profilePic : `https://kacihamroun.com${data.profilePic}`) : "https://kacihamroun.com/images/og.png",
       jsonLd: {
         "@context": "https://schema.org", "@type": "Person", "name": fullName, "givenName": data.firstName, "familyName": data.lastName,
-        "jobTitle": "Développeur Full-Stack & Spécialiste Automatisation IA", "description": data.bio, "url": "https://www.kacihamroun.com",
-        "image": data.profilePic ? (data.profilePic.startsWith('http') ? data.profilePic : `https://www.kacihamroun.com${data.profilePic}`) : "https://www.kacihamroun.com/images/kaci-hamroun-profile.jpg",
+        "jobTitle": "Développeur Full-Stack & Spécialiste Automatisation IA", "description": data.bio, "url": "https://kacihamroun.com",
+        "image": data.profilePic ? (data.profilePic.startsWith('http') ? data.profilePic : `https://kacihamroun.com${data.profilePic}`) : "https://kacihamroun.com/images/og.png",
         "address": { "@type": "PostalAddress", "addressLocality": "Lille", "postalCode": "59000", "addressRegion": "Hauts-de-France", "addressCountry": "FR" },
         "sameAs": [data.linkedinUrl, data.githubUrl].filter(Boolean),
         "knowsAbout": data.skills?.map(s => s.name) || [],

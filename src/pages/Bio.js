@@ -30,7 +30,7 @@ const Bio = () => {
         },
         {
           label: 'Mon Portfolio',
-          href: 'https://www.kacihamroun.com',
+          href: 'https://kacihamroun.com',
           icon: <FaGlobe />,
         },
         {
@@ -53,7 +53,7 @@ const Bio = () => {
       <SEO
         title="Kaci Hamroun — Bio"
         description="Développeur Full-Stack & Automatisation IA à Lille. Retrouvez mon LinkedIn et mon portfolio."
-        canonical="https://www.kacihamroun.com/bio"
+        canonical="https://kacihamroun.com/bio"
       />
 
       {/* Background glow */}

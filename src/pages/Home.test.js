@@ -37,3 +37,14 @@ test('contact form keeps inner spaces, trims the ends and sends the visitor emai
   }));
   await screen.findByText('Votre message a bien été envoyé !');
 });
+
+test('cards restored by the AI filter are visible without scrolling', async () => {
+  render(<Home />);
+  await screen.findByText('P');
+  const filter = screen.getByRole('switch', { name: 'Filtrer projets IA' });
+  fireEvent.click(filter);
+  expect(screen.queryByText('P')).toBeNull();
+  fireEvent.click(filter);
+  // eslint-disable-next-line testing-library/no-node-access
+  expect(screen.getByText('P').closest('[data-scroll]')).toHaveClass('opacity-100');
+});

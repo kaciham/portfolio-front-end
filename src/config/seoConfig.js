@@ -4,8 +4,8 @@ export const SEO_CONFIG = {
     title: "Kaci Hamroun - Développeur Full-Stack & Automatisation IA | Lille 59000",
     description: "Kaci Hamroun, développeur full-stack spécialisé en automatisation IA à Lille. Expert React, Node.js, Python, intelligence artificielle et solutions d'automatisation sur mesure.",
     keywords: "développeur full-stack, automatisation IA, intelligence artificielle, React, Node.js, Python, développeur web Lille, automatisation processus, machine learning, développeur frontend backend, Kaci Hamroun, freelance développeur Lille",
-    canonical: "https://www.kacihamroun.com",
-    ogImage: "https://www.kacihamroun.com/images/kaci-hamroun-og.jpg",
+    canonical: "https://kacihamroun.com",
+    ogImage: "https://kacihamroun.com/images/og.png",
     ogType: "website",
     locale: "fr_FR",
     siteName: "Kaci Hamroun - Portfolio"
@@ -72,7 +72,7 @@ export const SEO_CONFIG = {
     },
     contact: {
       email: "kacihamroun@outlook.com",
-      website: "https://www.kacihamroun.com"
+      website: "https://kacihamroun.com"
     },
     social: {
       linkedin: "https://www.linkedin.com/in/kaci-hamroun",
