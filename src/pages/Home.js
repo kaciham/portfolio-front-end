@@ -3,6 +3,7 @@ import Cal, { getCalApi } from "@calcom/embed-react";
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import SEO from '../components/SEO';
+import { OPEN_COOKIE_SETTINGS } from '../components/CookieConsent';
 import { FaLinkedinIn, FaGithub, FaRegCalendarAlt, FaEnvelope } from 'react-icons/fa';
 import upArrow from '../assets/icons/up-arrow.svg';
 import ImageComponent from '../components/ImageComponent';
@@ -39,7 +40,7 @@ const Home = () => {
   const [displayedText, setDisplayedText] = useState('');
   const [currentLetterIndex, setCurrentLetterIndex] = useState(0);
   const [errors, setErrors] = useState({});
-  const [formData, setFormData] = useState({ firstName: '', lastName: '', contactSecondMail: '', text: '', emailContact: '' });
+  const [formData, setFormData] = useState({ firstName: '', lastName: '', contactSecondMail: '', text: '' });
   const [showTopIcon, setShowTopIcon] = useState(false);
   const [successMessage, setSuccessMessage] = useState('');
   const [errorMessage, setErrorMessage] = useState('');
@@ -144,22 +145,24 @@ const Home = () => {
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!isOnline) { setErrorMessage('Pas de connexion internet.'); contactRef.current.scrollIntoView({ behavior: 'smooth' }); return; }
+    const values = Object.fromEntries(Object.entries(formData).map(([key, value]) => [key, value.trim()]));
     const newErrors = {};
-    if (!formData.firstName.trim()) newErrors.firstName = 'Le prénom est requis';
-    if (!formData.lastName.trim()) newErrors.lastName = 'Le nom est requis';
-    if (!formData.contactSecondMail.trim()) newErrors.contactSecondMail = "L'email est requis";
-    if (!formData.text) newErrors.text = 'Votre message est requis';
+    if (!values.firstName) newErrors.firstName = 'Le prénom est requis';
+    if (!values.lastName) newErrors.lastName = 'Le nom est requis';
+    if (!values.contactSecondMail) newErrors.contactSecondMail = "L'email est requis";
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.contactSecondMail)) newErrors.contactSecondMail = "L'email est invalide";
+    if (!values.text) newErrors.text = 'Votre message est requis';
     setErrors(newErrors);
     if (Object.keys(newErrors).length > 0) { contactRef.current.scrollIntoView({ behavior: 'smooth' }); return; }
     try {
       await withLoading('contactForm', async () => {
-        const response = await sendContactForm(formData);
+        const response = await sendContactForm(values);
         if (response.error) throw new Error(response.error);
         return response.data;
       }, 'Envoi en cours...');
       setSuccessMessage('Votre message a bien été envoyé !');
       setErrorMessage('');
-      setFormData({ firstName: '', lastName: '', contactSecondMail: '', text: '', emailContact: 'kacihamroun@outlook.com' });
+      setFormData({ firstName: '', lastName: '', contactSecondMail: '', text: '' });
       setErrors({});
     } catch (error) {
       setErrorMessage("Erreur lors de l'envoi. Veuillez réessayer.");
@@ -169,7 +172,7 @@ const Home = () => {
 
   const handleChange = useCallback((e) => {
     const { name, value } = e.target;
-    setFormData(prev => ({ ...prev, [name]: name !== 'text' ? value.trim() : value }));
+    setFormData(prev => ({ ...prev, [name]: value }));
   }, []);
 
   // SEO
@@ -200,9 +203,6 @@ const Home = () => {
   const toTop = useCallback(() => window.scrollTo({ top: 0, behavior: 'smooth' }), []);
 
   const inputClass = "w-full bg-white border border-border rounded-xl py-3 px-4 text-foreground placeholder-muted-fg/50 focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 focus:ring-offset-background transition-all duration-200 text-sm";
-
-  // Sanitize project description (authored content from own backend)
-  const createDescriptionMarkup = (html) => ({ __html: html });
 
   return (
     <div className="w-full overflow-x-hidden bg-background text-foreground font-sans relative">
@@ -377,8 +377,7 @@ const Home = () => {
                           {/* Content */}
                           <div className="flex flex-col flex-1 p-5 gap-3">
                             <h3 className="text-lg font-semibold tracking-tight text-white">{project.title}</h3>
-                            {/* Project descriptions from own backend API */}
-                            <p className={`text-sm text-white/60 leading-relaxed ${expandedDescriptions[project._id] ? '' : 'line-clamp-4'}`} dangerouslySetInnerHTML={createDescriptionMarkup(project.description)} />
+                            <p className={`text-sm text-white/60 leading-relaxed ${expandedDescriptions[project._id] ? '' : 'line-clamp-4'}`}>{project.description}</p>
                             <button onClick={() => setExpandedDescriptions(prev => ({ ...prev, [project._id]: !prev[project._id] }))} className="text-accent-secondary hover:text-accent text-sm font-medium self-start transition-colors duration-200">
                               {expandedDescriptions[project._id] ? 'Voir moins' : 'Voir plus'}
                             </button>
@@ -434,23 +433,23 @@ const Home = () => {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   <div className="flex flex-col gap-1.5">
                     <label htmlFor="firstName" className="text-sm font-medium text-foreground">Prénom</label>
-                    <input value={formData.firstName} onChange={handleChange} className={inputClass} type="text" name="firstName" placeholder="Votre prénom" id="firstName" />
+                    <input value={formData.firstName} onChange={handleChange} className={inputClass} type="text" name="firstName" maxLength={100} placeholder="Votre prénom" id="firstName" />
                     {errors.firstName && <p className="text-red-500 text-xs mt-0.5">{errors.firstName}</p>}
                   </div>
                   <div className="flex flex-col gap-1.5">
                     <label htmlFor="lastName" className="text-sm font-medium text-foreground">Nom</label>
-                    <input value={formData.lastName} onChange={handleChange} className={inputClass} type="text" name="lastName" placeholder="Votre nom" id="lastName" />
+                    <input value={formData.lastName} onChange={handleChange} className={inputClass} type="text" name="lastName" maxLength={100} placeholder="Votre nom" id="lastName" />
                     {errors.lastName && <p className="text-red-500 text-xs mt-0.5">{errors.lastName}</p>}
                   </div>
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label htmlFor="contactSecondMail" className="text-sm font-medium text-foreground">Email</label>
-                  <input value={formData.contactSecondMail} onChange={handleChange} className={inputClass} type="email" name="contactSecondMail" placeholder="votre adresse email" id="contactSecondMail" />
+                  <input value={formData.contactSecondMail} onChange={handleChange} className={inputClass} type="email" name="contactSecondMail" maxLength={254} placeholder="votre adresse email" id="contactSecondMail" />
                   {errors.contactSecondMail && <p className="text-red-500 text-xs mt-0.5">{errors.contactSecondMail}</p>}
                 </div>
                 <div className="flex flex-col gap-1.5">
                   <label htmlFor="text" className="text-sm font-medium text-foreground">Message</label>
-                  <textarea value={formData.text} onChange={handleChange} className={`${inputClass} resize-none`} name="text" rows={5} placeholder="Décrivez votre projet..." id="text" />
+                  <textarea value={formData.text} onChange={handleChange} className={`${inputClass} resize-none`} name="text" maxLength={5000} rows={5} placeholder="Décrivez votre projet..." id="text" />
                   {errors.text && <p className="text-red-500 text-xs mt-0.5">{errors.text}</p>}
                 </div>
                 <div className="flex justify-center mt-2">
@@ -469,7 +468,7 @@ const Home = () => {
         </div>
       </section>
 
-      <Footer onCookieSettings={() => {}} />
+      <Footer onCookieSettings={() => window.dispatchEvent(new Event(OPEN_COOKIE_SETTINGS))} />
 
       {/* Back to top */}
       {showTopIcon && (

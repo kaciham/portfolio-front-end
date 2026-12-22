@@ -41,8 +41,9 @@ axiosInstance.interceptors.response.use(
         if (!error.response) {
             console.error('[Network Error] No response from server:', error.message);
 
-            // Retry logic for network errors
-            if (!originalRequest._retry) {
+            // Retry network errors on GET only: a POST may already have been
+            // processed, and repeating it would send the contact email twice.
+            if (originalRequest?.method === 'get' && !originalRequest._retry) {
                 originalRequest._retry = true;
                 originalRequest._retryCount = (originalRequest._retryCount || 0) + 1;
 
